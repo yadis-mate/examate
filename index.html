@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Examen de Circunferencia</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#003366,#0066cc);
+margin:0;
+padding:20px;
+color:white;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+background:white;
+color:black;
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(0,0,0,.3);
+}
+
+h1{
+text-align:center;
+color:#003366;
+}
+
+h2{
+color:#0066cc;
+}
+
+.pregunta{
+margin:20px 0;
+padding:15px;
+background:#f4f8ff;
+border-radius:10px;
+}
+
+input[type=text]{
+width:100%;
+padding:8px;
+}
+
+button{
+background:#0066cc;
+color:white;
+border:none;
+padding:15px;
+font-size:18px;
+border-radius:10px;
+cursor:pointer;
+}
+
+button:hover{
+background:#004999;
+}
+
+#resultado{
+margin-top:20px;
+font-size:22px;
+font-weight:bold;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>EXAMEN DE CIRCUNFERENCIA</h1>
+
+<h2>Docente: Yadira Elizabeth Reyes Casillas</h2>
+
+<label>Nombre del alumno:</label> <input type="text" id="nombre">
+
+<br><br>
+
+<label>Grupo:</label> <input type="text" id="grupo">
+
+<div class="pregunta">
+<b>1.</b> El punto central de una circunferencia se llama:
+<input type="text" id="p1">
+</div>
+
+<div class="pregunta">
+<b>2.</b> El segmento que une el centro con cualquier punto de la circunferencia es:
+<input type="text" id="p2">
+</div>
+
+<div class="pregunta">
+<b>3.</b> El diámetro equivale a:
+<br>
+<input type="radio" name="p3" value="a"> La mitad del radio
+<br>
+<input type="radio" name="p3" value="b"> Dos radios
+<br>
+<input type="radio" name="p3" value="c"> Tres radios
+</div>
+
+<div class="pregunta">
+<b>4.</b> Una recta que toca la circunferencia en un punto es:
+<br>
+<input type="radio" name="p4" value="a"> Secante
+<br>
+<input type="radio" name="p4" value="b"> Tangente
+<br>
+<input type="radio" name="p4" value="c"> Diagonal
+</div>
+
+<div class="pregunta">
+<b>5.</b> Una recta que corta la circunferencia en dos puntos es:
+<input type="text" id="p5">
+</div>
+
+<div class="pregunta">
+<b>6.</b> Completa:
+La longitud total de una circunferencia se llama __________.
+<input type="text" id="p6">
+</div>
+
+<div class="pregunta">
+<b>7.</b> Si el radio mide 5 cm, el diámetro mide:
+<br>
+<input type="radio" name="p7" value="a"> 25 cm
+<br>
+<input type="radio" name="p7" value="b"> 10 cm
+<br>
+<input type="radio" name="p7" value="c"> 5 cm
+</div>
+
+<div class="pregunta">
+<b>8.</b> Completa el procedimiento:
+<br><br>
+r = 4 cm
+<br>
+d = 2 × r
+<br>
+d = 2 × ___
+<input type="text" id="p8">
+</div>
+
+<div class="pregunta">
+<b>9.</b> Completa:
+Si r = 6 cm
+<br>
+d = 2 × 6
+<br>
+d = ______
+<input type="text" id="p9">
+</div>
+
+<div class="pregunta">
+<b>10.</b> El conjunto de puntos que están a la misma distancia del centro forman:
+<br>
+<input type="radio" name="p10" value="a"> Circunferencia
+<br>
+<input type="radio" name="p10" value="b"> Rectángulo
+<br>
+<input type="radio" name="p10" value="c"> Triángulo
+</div>
+
+<center>
+<button onclick="calificar()">Enviar Examen</button>
+</center>
+
+<div id="resultado"></div>
+
+</div>
+
+<script>
+
+const URL_SCRIPT="PEGA_AQUI_TU_URL_EXEC";
+
+function calificar(){
+
+let aciertos=0;
+
+if(document.getElementById("p1").value.toLowerCase()=="centro") aciertos++;
+if(document.getElementById("p2").value.toLowerCase()=="radio") aciertos++;
+if(document.querySelector('input[name="p3"]:checked')?.value=="b") aciertos++;
+if(document.querySelector('input[name="p4"]:checked')?.value=="b") aciertos++;
+if(document.getElementById("p5").value.toLowerCase()=="secante") aciertos++;
+if(document.getElementById("p6").value.toLowerCase()=="perimetro" || document.getElementById("p6").value.toLowerCase()=="perímetro") aciertos++;
+if(document.querySelector('input[name="p7"]:checked')?.value=="b") aciertos++;
+if(document.getElementById("p8").value=="4") aciertos++;
+if(document.getElementById("p9").value=="12") aciertos++;
+if(document.querySelector('input[name="p10"]:checked')?.value=="a") aciertos++;
+
+let calificacion=aciertos*10;
+
+document.getElementById("resultado").innerHTML=
+"Calificación obtenida: "+calificacion+"/100";
+
+let datos={
+nombre:document.getElementById("nombre").value,
+grupo:document.getElementById("grupo").value,
+aciertos:aciertos,
+calificacion:calificacion
+};
+
+fetch(URL_SCRIPT,{
+method:"POST",
+body:JSON.stringify(datos)
+});
+
+document.querySelector("button").disabled=true;
+
+}
+
+</script>
+
+</body>
+</html>
